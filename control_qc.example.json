@@ -1,0 +1,8 @@
+{
+  "exclude_controls": [],
+  "exclude_by_dmr": {
+    "IGF2R:Int2-DMR": [],
+    "VTRNA2-1:DMR": [],
+    "WDR27:Int13-DMR": []
+  }
+}
