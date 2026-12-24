@@ -1,9 +1,8 @@
-# Input files: CG.annot.txt, control_qc.json and separate patient/control bedGraph directories
+# Input files: CG.annot.txt and separate patient/control bedGraph directories
 # Run from the directory containing raw_calls/, CG.annot.txt
 
 import os
 import glob
-import json
 from pathlib import Path
 import subprocess
 import sys
@@ -74,9 +73,6 @@ paths = sorted(glob.glob('raw_calls/patients/*.DM_CpG.bedGraph'))
 control_paths = sorted(glob.glob('raw_calls/controls/*.DM_CpG.bedGraph'))
 if not paths or not control_paths:
     raise SystemExit('Supply patient and control bedGraph files in the respective raw_calls subdirectories.')
-with open('control_qc.json', encoding='utf-8') as f:
-    qc = json.load(f)
-# QC configuration is private and is not distributed with the study code.
 dflist = get_dataframe_list_meth(paths, 1)
 pat_meth = pd.concat(dflist, axis=1)
 
@@ -111,16 +107,19 @@ subprocess.run([sys.executable, "diagnostics.py"], check=True)
 
 
 
-# Control diagnostics informed study-specific exclusions: one control at
-# all DMRs and additional individual values at three non-disease-associated DMRs.
-# The corresponding identifiers must be supplied locally in control_qc.json.
+# In the study, one control was excluded globally due to aberrant methylation
+# at GNAS and KCNQ1. Additional control values were excluded at
+# IGF2R:Int2-DMR (n=2), VTRNA2-1:DMR (n=3) and WDR27:Int13-DMR (n=3).
+# Study-specific identifiers are omitted. Populate the lists below after
+# inspecting control diagnostics for your dataset.
 
 ### Control sample quality control
 dflist = get_dataframe_list_meth(control_paths, 1)
 ctrl_meth = pd.concat(dflist, axis=1)
 
 # Drop controls flagged for global exclusion
-ctrl_meth = ctrl_meth.drop(columns=qc["exclude_controls"])
+controls_to_exclude = []
+ctrl_meth = ctrl_meth.drop(columns=controls_to_exclude)
 
 # Annotate and filter
 ctrl_meth_annot = ctrl_meth.join(annot, how='left')
@@ -129,7 +128,11 @@ ctrl_meth_filtered = ctrl_meth_annot[keep_cpgs_controls]
 
 # Remove individual samples at specific DMRs
 # Define sample removals per DMR
-dmr_sample_removals = qc["exclude_by_dmr"]
+dmr_sample_removals = {
+    "IGF2R:Int2-DMR": [],
+    "VTRNA2-1:DMR": [],
+    "WDR27:Int13-DMR": [],
+}
 
 # Apply sample-specific DMR removal
 for dmr, samples in dmr_sample_removals.items():
