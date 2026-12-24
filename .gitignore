@@ -3,7 +3,6 @@
 /data/
 /private/
 /control_qc.json
-/CG.annot.txt
 *.bedGraph
 *.bedgraph
 *.idat
