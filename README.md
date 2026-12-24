@@ -48,7 +48,7 @@ python plot_controls.py  # optional, after the main pipeline
 - Reference CpGs: at most 20% missingness, mean methylation 35–65%, adaptive within-DMR SD filtering (2× minimum SD, relaxed to 2.5× if fewer than six CpGs remain), and at least five retained CpGs per DMR.
 - Patient QC: exclusion if within-DMR CpG methylation SD exceeds 10% in more than ten DMRs.
 - Patient shift: median CpG-wise difference from controls using DMRs with mean patient methylation 40–60%; fallback is median-centering to 50% if fewer than five such DMRs are available, unless more than half of available CpGs are outside 15–85%.
-- Reference statistics: exclude the single most extreme control value per CpG (largest absolute deviation from the median); at least four non-missing values are needed before trimming. DMR-level Z-scores are means of CpG-level Z-scores, not Z-scores of DMR-level means.
+- For each CpG, the control mean and SD were calculated after excluding the control value furthest from the median. DMR-level Z-scores were calculated by averaging individual CpG Z-scores within each DMR.
 - `tables/z_matrix.csv` contains the mean DMR Z-scores; `tables/patients_methylation_per_dmr_uncorrected.csv` contains raw DMR means; `tables/patients_methylation_per_dmr_centered.csv` contains corrected DMR means re-centered relative to the reference mean; and `tables/per_sample_dmr_classification_combined.csv` contains classifications. Plotting scripts may include patients subsequently excluded by the patient variability filter.
 
 The original study-specific sample selection and plot/analysis label mappings are not distributed.
