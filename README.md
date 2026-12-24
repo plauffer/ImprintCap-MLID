@@ -21,7 +21,7 @@ The following input files are required and should be placed in the repository ro
 - `raw_calls/controls/`: same format for reference samples.
 - Control exclusions can be specified in `MLID.py` under `Control sample quality control`. The lists are empty because study-specific control identifiers are not included. In the study, one control was excluded globally because of aberrant methylation at GNAS and KCNQ1, and additional control values were excluded at IGF2R:Int2-DMR (n=2), VTRNA2-1:DMR (n=3) and WDR27:Int13-DMR (n=3).
 
-Input methylation values are precomputed; generation of methylation calls from sequencing reads is not included. The study DMR annotation and underlying data must be supplied separately.
+Input methylation values are precomputed; generation of methylation calls from sequencing reads is not included. The CpG-to-DMR annotation file is included in this repository. Individual-level methylation data are not included.
 
 ## Run
 
