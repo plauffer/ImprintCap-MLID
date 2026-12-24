@@ -19,7 +19,7 @@ The following input files are required and should be placed in the repository ro
 - `CG.annot.txt`: annotation file for CpGs.
 - `raw_calls/patients/`: one `<local_sample_id>.DM_CpG.bedGraph` per patient to be analysed.
 - `raw_calls/controls/`: same format for reference samples.
-- `control_qc.json`: private local control QC configuration. Copy `control_qc.example.json` to `control_qc.json`, then fill in the control IDs for global exclusion and DMR-specific exclusion (without the filename suffix). The empty lists are examples, not the exclusion configuration used in the published cohort. For the study, one control was excluded globally because of aberrant GNAS and KCNQ1 methylation, and additional control values were excluded at IGF2R:Int2-DMR (n=2), VTRNA2-1:DMR (n=3) and WDR27:Int13-DMR (n=3). Populate the lists from the locally retained study QC records; do not upload them. A control already excluded globally should not be listed again under a DMR.
+- Control exclusions can be specified in `MLID.py` under `Control sample quality control`. The lists are empty because study-specific control identifiers are not included. In the study, one control was excluded globally because of aberrant methylation at GNAS and KCNQ1, and additional control values were excluded at IGF2R:Int2-DMR (n=2), VTRNA2-1:DMR (n=3) and WDR27:Int13-DMR (n=3).
 
 Input methylation values are precomputed; generation of methylation calls from sequencing reads is not included. The study DMR annotation and underlying data must be supplied separately.
 
