@@ -1,0 +1,24 @@
+# Never commit sensitive inputs, local configuration or derived sample-level outputs.
+/raw_calls/
+/data/
+/private/
+/control_qc.json
+/CG.annot.txt
+*.bedGraph
+*.bedgraph
+*.idat
+*.csv
+*.tsv
+*.xlsx
+*.rds
+*.RData
+*.Rhistory
+/figures/
+/tables/
+*.png
+*.pdf
+*.docx
+__pycache__/
+*.pyc
+.venv/
+.env
